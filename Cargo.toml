@@ -21,3 +21,11 @@ sha1 = "0.10.6"
 strum = "0.26.3"
 strum_macros = "0.26.4"
 urlencoding = "2.1.3"
+
+# Debug builds keep file:line in backtraces, not full variable info, and dependencies
+# carry none: each build kept in target/ is several times smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
